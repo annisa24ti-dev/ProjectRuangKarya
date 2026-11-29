@@ -15,7 +15,7 @@ import androidx.lifecycle.Lifecycle
 import com.example.ruangkarya.home.tutorial.TutorialActivity
 import com.example.ruangkarya.R
 import com.example.ruangkarya.databinding.FragmentMessageBinding
-
+import com.example.ruangkarya.message.SimpleListActivity
 class MessageFragment : Fragment() {
 
     private var _binding: FragmentMessageBinding? = null
@@ -55,13 +55,24 @@ class MessageFragment : Fragment() {
                 menuInflater.inflate(R.menu.menu_message, menu)
             }
 
+
             override fun onMenuItemSelected(menuItem: MenuItem): Boolean {
                 return when (menuItem.itemId) {
+
                     R.id.action_info -> {
-                        // Membuka halaman Tutorial
-                        startActivity(Intent(requireContext(), TutorialActivity::class.java))
+                        startActivity(
+                            Intent(requireContext(), TutorialActivity::class.java)
+                        )
                         true
                     }
+
+                    R.id.action_simple_list -> {
+                        startActivity(
+                            Intent(requireContext(), SimpleListActivity::class.java)
+                        )
+                        true
+                    }
+
                     else -> false
                 }
             }

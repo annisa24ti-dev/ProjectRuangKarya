@@ -62,6 +62,10 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
+        <activity
+            android:name=".message.SimpleListActivity"
+            android:exported="false" />
+
         <!-- Room Database: Form Tambah Karya -->
         <activity
             android:name=".karya.KaryaFormActivity"
