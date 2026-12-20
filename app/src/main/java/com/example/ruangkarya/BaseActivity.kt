@@ -5,11 +5,12 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.fragment.app.Fragment
+import com.example.ruangkarya.cart.CartFragment
 import com.example.ruangkarya.databinding.ActivityBaseBinding
 import com.example.ruangkarya.home.HomeFragment
+import com.example.ruangkarya.karya.KaryaFragment
 import com.example.ruangkarya.message.MessageFragment
 import com.example.ruangkarya.profile.MoreFragment
-import com.example.ruangkarya.karya.KaryaFragment
 
 class BaseActivity : AppCompatActivity() {
 
@@ -22,21 +23,21 @@ class BaseActivity : AppCompatActivity() {
         setContentView(binding.root)
 
         setSupportActionBar(binding.mainToolbar)
-        supportActionBar?.title = "RuangKarya"
+        supportActionBar?.setDisplayShowTitleEnabled(false)
+        binding.tvToolbarTitle.text = "RuangKarya"
 
         ViewCompat.setOnApplyWindowInsetsListener(binding.root) { view, insets ->
-
             val systemBars = insets.getInsets(
                 WindowInsetsCompat.Type.systemBars()
             )
-
+            // Pastikan area status bar di atas toolbar berwarna terracotta menyatu
+            binding.root.setBackgroundColor(getColor(R.color.terracotta))
             view.setPadding(
                 systemBars.left,
                 systemBars.top,
                 systemBars.right,
                 0
             )
-
             insets
         }
 
@@ -46,25 +47,33 @@ class BaseActivity : AppCompatActivity() {
         }
 
         binding.bottomNavView.setOnItemSelectedListener { item ->
-
             when (item.itemId) {
-
                 R.id.home -> {
+                    binding.tvToolbarTitle.text = "RuangKarya"
                     replaceFragment(HomeFragment())
                     true
                 }
 
                 R.id.message -> {
+                    binding.tvToolbarTitle.text = "Pesan"
                     replaceFragment(MessageFragment())
                     true
                 }
 
                 R.id.karya -> {
+                    binding.tvToolbarTitle.text = "Karya Saya"
                     replaceFragment(KaryaFragment())
                     true
                 }
 
+                R.id.cart -> {
+                    binding.tvToolbarTitle.text = "Keranjang"
+                    replaceFragment(CartFragment())
+                    true
+                }
+
                 R.id.more -> {
+                    binding.tvToolbarTitle.text = "Profil"
                     replaceFragment(MoreFragment())
                     true
                 }

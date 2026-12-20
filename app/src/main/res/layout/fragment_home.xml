@@ -9,56 +9,121 @@
     android:background="@color/cream"
     tools:context=".home.HomeFragment">
 
-    <LinearLayout
+    <!-- Sapaan & Preview card (gelombang sekarang seragam dari activity_base.xml) -->
+    <com.google.android.material.card.MaterialCardView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="20dp"
-        android:background="@drawable/bg_header_wave">
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="RuangKarya"
-            android:textColor="@android:color/white"
-            android:textSize="25sp"
-            android:fontFamily="@font/poppinsbold" />
-
-        <TextView
-            android:id="@+id/tvGreeting"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="5dp"
-            android:text="Selamat datang!"
-            android:textColor="@android:color/white"
-            android:textSize="13sp"
-            android:fontFamily="@font/poppinsregular" />
-
-    </LinearLayout>
-
-    <Button
-        android:id="@+id/btnExploreComponents"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="end"
+        android:layout_marginStart="16dp"
         android:layout_marginEnd="16dp"
-        android:layout_marginTop="4dp"
-        android:text="Jelajahi fitur"
-        android:textAllCaps="false"
-        android:textColor="@color/cream"
-        android:backgroundTint="@color/sage"
-        android:fontFamily="@font/poppinssemibold" />
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="8dp"
+        app:cardCornerRadius="16dp"
+        app:cardElevation="3dp"
+        app:cardBackgroundColor="@color/beige">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="14dp">
+
+            <TextView
+                android:id="@+id/tvGreeting"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Selamat datang!"
+                android:textColor="@color/charcoal"
+                android:textSize="15sp"
+                android:fontFamily="@font/poppinsbold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="Kunjungi portal kerajinan Indonesia atau coba fitur interaktif."
+                android:textColor="@color/text_secondary"
+                android:textSize="11sp"
+                android:fontFamily="@font/poppinsregular" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:orientation="horizontal">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnOpenWebView"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="6dp"
+                    android:paddingStart="8dp"
+                    android:paddingEnd="8dp"
+                    android:maxLines="1"
+                    android:ellipsize="end"
+                    android:text="Portal Web"
+                    android:textAllCaps="false"
+                    android:textSize="12sp"
+                    android:textColor="@color/cream"
+                    android:fontFamily="@font/poppinssemibold"
+                    app:backgroundTint="@color/terracotta"
+                    app:icon="@drawable/ic_globe"
+                    app:iconTint="@color/cream"
+                    app:iconSize="16dp"
+                    app:iconPadding="6dp"
+                    app:cornerRadius="12dp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnExploreComponents"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_weight="1"
+                    android:layout_marginStart="6dp"
+                    android:paddingStart="8dp"
+                    android:paddingEnd="8dp"
+                    android:maxLines="1"
+                    android:ellipsize="end"
+                    android:text="Akses Cepat"
+                    android:textAllCaps="false"
+                    android:textSize="12sp"
+                    android:textColor="@color/cream"
+                    android:fontFamily="@font/poppinssemibold"
+                    app:backgroundTint="@color/sage"
+                    app:cornerRadius="12dp" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
 
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginStart="20dp"
-        android:layout_marginTop="20dp"
-        android:layout_marginBottom="10dp"
+        android:layout_marginTop="6dp"
+        android:layout_marginBottom="6dp"
         android:text="Temukan Karya Lokal"
         android:textColor="@color/charcoal"
-        android:textSize="18sp"
+        android:textSize="17sp"
         android:fontFamily="@font/poppinsbold" />
+
+    <EditText
+        android:id="@+id/etSearchProduct"
+        android:layout_width="match_parent"
+        android:layout_height="46dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginBottom="6dp"
+        android:background="@drawable/bg_rounded_container"
+        android:hint="Cari nama atau kategori produk..."
+        android:paddingStart="14dp"
+        android:paddingEnd="14dp"
+        android:textColor="@color/charcoal"
+        android:textColorHint="#665B50"
+        android:textSize="13sp"
+        android:fontFamily="@font/poppinsregular"
+        android:singleLine="true"
+        android:inputType="text" />
 
     <com.google.android.material.tabs.TabLayout
         android:id="@+id/tabLayoutCategory"
@@ -71,12 +136,24 @@
         app:tabMode="fixed"
         app:tabGravity="fill" />
 
+    <TextView
+        android:id="@+id/tvHomeStatus"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="16dp"
+        android:gravity="center"
+        android:text="Memuat produk..."
+        android:textColor="@color/charcoal"
+        android:textSize="13sp"
+        android:fontFamily="@font/poppinsregular"
+        android:visibility="gone" />
+
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recyclerProducts"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:paddingTop="10dp"
+        android:paddingTop="8dp"
         android:paddingBottom="12dp"
         android:clipToPadding="false"
         tools:listitem="@layout/item_product" />

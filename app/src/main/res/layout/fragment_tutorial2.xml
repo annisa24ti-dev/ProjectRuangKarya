@@ -4,23 +4,38 @@
     android:layout_height="match_parent"
     android:gravity="center"
     android:orientation="vertical"
-    android:padding="24dp"
+    android:padding="28dp"
     android:background="@color/cream">
 
     <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Langkah 2: Klik Baris Pesan"
-        android:textSize="20sp"
-        android:textStyle="bold"
-        android:textColor="@color/terracotta" />
+        android:layout_width="72dp"
+        android:layout_height="72dp"
+        android:background="@drawable/bg_avatar_circle"
+        android:backgroundTint="@color/sage"
+        android:fontFamily="@font/poppinsbold"
+        android:gravity="center"
+        android:text="2"
+        android:textColor="@color/cream"
+        android:textSize="28sp" />
 
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Klik item pesan untuk membaca ringkasan isi pesan secara instan via notifikasi Snackbar."
+        android:layout_marginTop="20dp"
+        android:fontFamily="@font/poppinsbold"
+        android:text="Keranjang &amp; Checkout"
         android:textAlignment="center"
+        android:textSize="21sp"
+        android:textColor="@color/terracotta" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:fontFamily="@font/poppinsregular"
+        android:text="Tambahkan produk ke Keranjang dari halaman Detail. Atur jumlah dengan tombol - / +, lalu lanjut ke Checkout dengan mengisi nama, nomor WhatsApp, alamat, dan memilih COD atau Transfer Manual."
+        android:textAlignment="center"
+        android:lineSpacingExtra="4dp"
         android:textSize="14sp"
-        android:textColor="@color/charcoal"
-        android:layout_marginTop="12dp" />
+        android:textColor="@color/charcoal" />
 </LinearLayout>

@@ -1,4 +1,4 @@
-package com.example.ruangkarya.pertemuan_5
+package com.example.ruangkarya.home.webview
 
 import android.content.Intent
 import android.os.Bundle
@@ -23,7 +23,7 @@ class LimaActivity : AppCompatActivity() {
 
         supportActionBar?.apply {
             title = "RuangKarya"
-            subtitle = "Pertemuan 5"
+            subtitle = "Informasi & Web"
             setDisplayHomeAsUpEnabled(true)
             setDisplayShowHomeEnabled(true)
             setHomeAsUpIndicator(R.drawable.ic_arrow_back)

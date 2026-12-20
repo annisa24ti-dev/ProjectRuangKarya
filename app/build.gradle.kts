@@ -1,3 +1,4 @@
+
 plugins {
     alias(libs.plugins.android.application)
     id("com.google.devtools.ksp")
@@ -21,13 +22,38 @@ android {
 
     buildFeatures {
         viewBinding = true
+        buildConfig = true
     }
 
     buildTypes {
+        debug {
+            buildConfigField(
+                "String",
+                "SUPABASE_URL",
+                "\"https://uecctilpxcuiutntfnge.supabase.co/\""
+            )
+
+            buildConfigField(
+                "String",
+                "SUPABASE_KEY",
+                "\"sb_publishable_L4aaVDX_5EoOPV0PujLSyQ_7gUBWmbf\""
+            )
+        }
+
         release {
-            optimization {
-                enable = false
-            }
+            isMinifyEnabled = false
+
+            buildConfigField(
+                "String",
+                "SUPABASE_URL",
+                "\"https://uecctilpxcuiutntfnge.supabase.co/\""
+            )
+
+            buildConfigField(
+                "String",
+                "SUPABASE_KEY",
+                "\"sb_publishable_L4aaVDX_5EoOPV0PujLSyQ_7gUBWmbf\""
+            )
         }
     }
 
@@ -39,11 +65,19 @@ android {
 
 dependencies {
 
+    // Retrofit dan Gson
+    implementation("com.squareup.retrofit2:retrofit:2.11.0")
+    implementation("com.squareup.retrofit2:converter-gson:2.11.0")
+
+    // Kotlin Coroutines
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2")
+
+    // Room Database
     implementation("androidx.room:room-runtime:2.8.4")
     implementation("androidx.room:room-ktx:2.8.4")
     ksp("androidx.room:room-compiler:2.8.4")
 
-// Coroutine Lifecycle
+    // Lifecycle Coroutine
     implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.8.7")
 
     // Image Loading

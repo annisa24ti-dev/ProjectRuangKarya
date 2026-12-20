@@ -15,7 +15,9 @@ class TutorialActivity : AppCompatActivity() {
         setContentView(binding.root)
 
         setSupportActionBar(binding.toolbar)
+        supportActionBar?.setDisplayShowTitleEnabled(false)
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
+        binding.tvToolbarTitle.text = "Panduan RuangKarya"
 
         // Setup ViewPager2 Adapter
         val adapter = TutorialFragmentAdapter(this)

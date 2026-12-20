@@ -8,30 +8,28 @@ import android.view.MenuInflater
 import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
-import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.MenuProvider
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.Lifecycle
 import com.example.ruangkarya.home.tutorial.TutorialActivity
 import com.example.ruangkarya.R
 import com.example.ruangkarya.databinding.FragmentMessageBinding
-import com.example.ruangkarya.message.SimpleListActivity
 class MessageFragment : Fragment() {
 
     private var _binding: FragmentMessageBinding? = null
     private val binding get() = _binding!!
 
     private val messageList = listOf(
-        MessageModel("Alya", "Halo! Apa kabar?", "https://avatar.iran.liara.run/public/1"),
-        MessageModel("Budi", "Sudah makan?", "https://avatar.iran.liara.run/public/2"),
-        MessageModel("Citra", "Jangan lupa tugasnya ya!", "https://avatar.iran.liara.run/public/3"),
-        MessageModel("Dika", "Besok kita rapat jam 9", "https://avatar.iran.liara.run/public/4"),
-        MessageModel("Eka", "Nice job kemarin!", "https://avatar.iran.liara.run/public/5"),
-        MessageModel("Fajar", "Lagi ngapain?", "https://avatar.iran.liara.run/public/6"),
-        MessageModel("Gita", "Boleh minta tolong?", "https://avatar.iran.liara.run/public/7"),
-        MessageModel("Hana", "Lihat email ya", "https://avatar.iran.liara.run/public/8"),
-        MessageModel("Irfan", "Oke noted", "https://avatar.iran.liara.run/public/9"),
-        MessageModel("Joko", "Sampai jumpa besok", "https://avatar.iran.liara.run/public/10")
+        MessageModel("Admin RuangKarya", "Selamat datang! Ada pertanyaan seputar pesanan atau karya lokal?", ""),
+        MessageModel("Studio Kriya Alya", "Vas keramik motif daun masih ready 4 pcs, siap kirim hari ini.", ""),
+        MessageModel("Batik & Tenun Budi", "Ukuran M dan L tersedia, boleh request bungkus kado gratis.", ""),
+        MessageModel("Dapur Rasa Citra", "Paket kue kering lokal sudah dikemas rapi dengan bubble wrap.", ""),
+        MessageModel("Kayu Ukir Dika", "Custom grafir nama pada talenan kayu butuh proses 2 hari kerja.", ""),
+        MessageModel("Rajut Cantik Eka", "Tas rajut warna terracotta sedang promo minggu ini!", ""),
+        MessageModel("Galeri Fajar", "Terima kasih sudah memesan di RuangKarya, paket segera diantar.", ""),
+        MessageModel("Aksesoris Gita", "Kalung manik etnik cocok dipadukan dengan busana kasual.", ""),
+        MessageModel("Kriya Alam Hana", "Produk daur ulang kami menggunakan bahan ramah lingkungan.", ""),
+        MessageModel("Kuliner Irfan", "Stok keripik rempah khas daerah baru saja diperbarui.", "")
     )
 
     override fun onCreateView(
@@ -46,10 +44,7 @@ class MessageFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        (requireActivity() as AppCompatActivity).setSupportActionBar(binding.toolbar)
-        (requireActivity() as AppCompatActivity).supportActionBar?.title = "Pesan"
-
-        // Pasang Menu Info via MenuProvider sesuai modul Halaman 17-18
+        // Pasang Menu Info via MenuProvider pada toolbar utama BaseActivity
         requireActivity().addMenuProvider(object : MenuProvider {
             override fun onCreateMenu(menu: Menu, menuInflater: MenuInflater) {
                 menuInflater.inflate(R.menu.menu_message, menu)

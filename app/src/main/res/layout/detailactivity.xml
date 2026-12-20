@@ -1,79 +1,192 @@
 <?xml version="1.0" encoding="utf-8"?>
-
-<androidx.constraintlayout.widget.ConstraintLayout
+<ScrollView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:padding="20dp"
-    android:background="@color/cream">
+    android:background="@color/cream"
+    android:fillViewport="true"
+    android:clipToPadding="false">
 
-    <TextView
-        android:id="@+id/txtTitle"
-        android:layout_width="wrap_content"
+    <LinearLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Detail Project"
-        android:textSize="26sp"
-        android:fontFamily="@font/poppinsbold"
-        android:textStyle="bold"
+        android:orientation="vertical"
+        android:padding="20dp">
 
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        <!-- Judul halaman -->
+        <TextView
+            android:id="@+id/txtTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="Detail Project"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:fontFamily="@font/poppinsbold"
+            android:textColor="@color/charcoal" />
 
-    <ImageView
-        android:id="@+id/imgProject"
-        android:layout_width="0dp"
-        android:layout_height="220dp"
-        android:layout_marginTop="32dp"
-        android:contentDescription="Gambar"
-        android:scaleType="centerCrop"
-        android:src="@drawable/fotobaju"
+        <!-- Gambar produk -->
+        <ImageView
+            android:id="@+id/imgProject"
+            android:layout_width="match_parent"
+            android:layout_height="220dp"
+            android:layout_marginTop="24dp"
+            android:background="@drawable/bg_rounded_container"
+            android:contentDescription="Gambar produk"
+            android:scaleType="centerCrop"
+            android:src="@drawable/fotobaju" />
 
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.0"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/txtTitle" />
+        <!-- Nama produk -->
+        <TextView
+            android:id="@+id/txtJudul"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="Ruang Karya"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:fontFamily="@font/poppinsbold"
+            android:textColor="@color/terracotta" />
 
-    <TextView
-        android:id="@+id/txtJudul"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="25dp"
-        android:text="Ruang Karya"
-        android:textSize="22sp"
-        android:textStyle="bold"
-        android:fontFamily="@font/poppinsbold"
-        android:textColor="@color/terracotta"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/imgProject" />
+        <!-- Deskripsi produk -->
+        <TextView
+            android:id="@+id/txtDeskripsi"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:text="Ruang Karya terdiri dari beragam jenis pakaian yang fashionable dan up to date."
+            android:textSize="14sp"
+            android:fontFamily="@font/poppinsregular"
+            android:textColor="#555555"
+            android:lineSpacingExtra="4dp" />
 
-    <TextView
-        android:fontFamily="@font/poppinsregular"
-        android:id="@+id/txtDeskripsi"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:text="Ruang Karya terdiri beragam jenis pakaian yg fasionable dan up to date."
-        android:textSize="16sp"
-        android:textColor="#555555"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/txtJudul" />
+        <!-- Tombol tambah keranjang -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnAddToCart"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="20dp"
+            android:text="Tambah ke Keranjang"
+            android:textAllCaps="false"
+            android:fontFamily="@font/poppinsbold"
+            android:textColor="#FFFFFF"
+            app:backgroundTint="@color/terracotta"
+            app:cornerRadius="12dp" />
 
-    <Button
-        android:id="@+id/btnKembali"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="25dp"
-        android:text="Kembali"
-        android:fontFamily="@font/poppinsbold"
-        android:textColor="#0D0B0B"
-        android:backgroundTint="@color/terracotta"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/txtDeskripsi" />
+        <!-- Tombol kembali -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnKembali"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginTop="8dp"
+            android:text="Kembali"
+            android:textAllCaps="false"
+            android:fontFamily="@font/poppinsbold"
+            android:textColor="@color/charcoal"
+            app:backgroundTint="@color/beige"
+            app:cornerRadius="12dp" />
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+        <!-- Bagian rating dan ulasan -->
+        <LinearLayout
+            android:id="@+id/layoutReview"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Rating dan Ulasan"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:fontFamily="@font/poppinsbold"
+                android:textColor="@color/charcoal" />
+
+            <TextView
+                android:id="@+id/tvRatingSummary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Belum ada ulasan"
+                android:textSize="13sp"
+                android:fontFamily="@font/poppinssemibold"
+                android:textColor="@color/terracotta" />
+
+            <TextView
+                android:id="@+id/tvReviewLockInfo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_rounded_container"
+                android:padding="12dp"
+                android:text="Beli dan selesaikan checkout produk ini terlebih dahulu untuk memberikan rating &amp; ulasan."
+                android:textSize="13sp"
+                android:fontFamily="@font/poppinsregular"
+                android:textColor="@color/text_secondary"
+                android:visibility="gone" />
+
+            <RatingBar
+                android:id="@+id/ratingBar"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:numStars="5"
+                android:stepSize="1"
+                android:rating="5"
+                android:progressTint="@color/terracotta"
+                android:secondaryProgressTint="@color/beige" />
+
+            <EditText
+                android:id="@+id/etReview"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_rounded_container"
+                android:hint="Tulis ulasan produk..."
+                android:minLines="3"
+                android:padding="12dp"
+                android:gravity="top|start"
+                android:inputType="textMultiLine|textCapSentences"
+                android:textColor="@color/charcoal"
+                android:textColorHint="#888888"
+                android:fontFamily="@font/poppinsregular" />
+
+            <!-- Tombol kirim ulasan -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnSubmitReview"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginTop="12dp"
+                android:text="Kirim Ulasan"
+                android:textAllCaps="false"
+                android:fontFamily="@font/poppinsbold"
+                android:textColor="#FFFFFF"
+                app:backgroundTint="@color/terracotta"
+                app:cornerRadius="12dp" />
+
+            <!-- Daftar ulasan -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:text="Ulasan Pengguna"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:fontFamily="@font/poppinsbold"
+                android:textColor="@color/charcoal" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recyclerReviews"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:nestedScrollingEnabled="false"
+                android:overScrollMode="never" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</ScrollView>

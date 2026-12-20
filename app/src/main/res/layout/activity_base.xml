@@ -4,7 +4,6 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
-    android:fontFamily="@font/poppinsregular"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     tools:context=".BaseActivity"
@@ -15,24 +14,47 @@
         android:layout_width="0dp"
         android:layout_height="?attr/actionBarSize"
         android:background="@color/terracotta"
-        app:title="RuangKarya"
-        app:titleTextColor="@color/cream"
+        android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
+        app:popupTheme="@style/ThemeOverlay.AppCompat.Light"
         app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <TextView
+            android:id="@+id/tvToolbarTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/poppinsbold"
+            android:text="RuangKarya"
+            android:textColor="@color/cream"
+            android:textSize="21sp" />
+
+    </androidx.appcompat.widget.Toolbar>
+
+    <!-- Gelombang seragam di bawah header untuk semua tab -->
+    <ImageView
+        android:id="@+id/imgHeaderWave"
+        android:layout_width="0dp"
+        android:layout_height="28dp"
+        android:background="@color/cream"
+        android:contentDescription="Gelombang header"
+        android:scaleType="fitXY"
+        android:src="@drawable/bg_wave_strip"
+        app:layout_constraintTop_toBottomOf="@id/mainToolbar"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
     <FrameLayout
-        android:fontFamily="@font/poppinsregular"
         android:id="@+id/fragment_container"
         android:layout_width="match_parent"
         android:layout_height="0dp"
+        android:background="@color/cream"
         app:layout_constraintBottom_toTopOf="@+id/bottom_nav_view"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/mainToolbar" />
+        app:layout_constraintTop_toBottomOf="@id/imgHeaderWave" />
 
     <com.google.android.material.bottomnavigation.BottomNavigationView
-        android:fontFamily="@font/poppinsbold"
         android:id="@+id/bottom_nav_view"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -43,6 +65,5 @@
         app:labelVisibilityMode="labeled"
         app:layout_constraintBottom_toBottomOf="parent"
         app:menu="@menu/bottom_nav_menu" />
-
 
 </androidx.constraintlayout.widget.ConstraintLayout>

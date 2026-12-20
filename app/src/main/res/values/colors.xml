@@ -6,4 +6,6 @@
     <color name="sage">#688F71</color>
     <color name="charcoal">#2E2E2E</color>
     <color name="coral">#E57373</color>
+    <color name="text_secondary">#554C44</color>
+    <color name="text_hint">#665B50</color>
 </resources>

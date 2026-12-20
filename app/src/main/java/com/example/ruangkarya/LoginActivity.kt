@@ -2,6 +2,7 @@ package com.example.ruangkarya
 
 import android.content.Intent
 import android.os.Bundle
+import android.util.Patterns
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AlertDialog
@@ -38,9 +39,20 @@ class LoginActivity : AppCompatActivity() {
 
         binding.btnLogin.setOnClickListener {
             val username = binding.etUsername.text.toString().trim()
+            val rawEmail = binding.etEmail.text.toString().trim()
             val password = binding.etPassword.text.toString()
 
+            if (rawEmail.isNotEmpty() && !Patterns.EMAIL_ADDRESS.matcher(rawEmail).matches()) {
+                binding.etEmail.error = "Format email tidak valid"
+                binding.etEmail.requestFocus()
+                return@setOnClickListener
+            }
+
             if (username.isNotEmpty() && username == password) {
+
+                val email = rawEmail.ifEmpty {
+                    "${username.lowercase().replace(" ", "")}@ruangkarya.id"
+                }
 
                 val sharedPref = getSharedPreferences(
                     "user_pref",
@@ -50,6 +62,7 @@ class LoginActivity : AppCompatActivity() {
                 sharedPref.edit()
                     .putBoolean("isLogin", true)
                     .putString("username", username)
+                    .putString("email", email)
                     .apply()
 
                 Toast.makeText(

@@ -4,13 +4,13 @@
 
     <item
         android:id="@+id/action_simple_list"
-        android:title="Simple ListView"
+        android:title="Daftar Kategori Karya"
         app:showAsAction="never" />
 
     <item
         android:id="@+id/action_info"
         android:icon="@drawable/ic_info"
-        android:title="Info Tutorial"
+        android:title="Panduan Aplikasi"
         app:showAsAction="always" />
 
 </menu>

@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -11,106 +12,246 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="24dp">
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:paddingTop="20dp"
+        android:paddingBottom="32dp">
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Profil Saya"
             android:textColor="@color/charcoal"
-            android:textSize="24sp"
+            android:textSize="22sp"
             android:fontFamily="@font/poppinsbold"
-            android:layout_marginBottom="24dp" />
+            android:layout_marginBottom="16dp" />
 
-        <LinearLayout
+        <!-- Kartu Profil -->
+        <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:gravity="center"
-            android:padding="24dp"
-            android:background="@color/beige">
+            app:cardCornerRadius="20dp"
+            app:cardElevation="3dp"
+            app:cardBackgroundColor="@color/beige">
 
-            <TextView
-                android:layout_width="100dp"
-                android:layout_height="100dp"
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
                 android:gravity="center"
-                android:text="👤"
-                android:textSize="48sp"
-                android:background="@color/sage" />
+                android:padding="22dp">
 
-            <TextView
-                android:id="@+id/tvProfileName"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:text="Nama Pengguna"
-                android:textColor="@color/charcoal"
-                android:textSize="20sp"
-                android:fontFamily="@font/poppinsbold" />
+                <TextView
+                    android:id="@+id/tvProfileInitial"
+                    android:layout_width="84dp"
+                    android:layout_height="84dp"
+                    android:gravity="center"
+                    android:text="A"
+                    android:textColor="@android:color/white"
+                    android:textSize="34sp"
+                    android:fontFamily="@font/poppinsbold"
+                    android:background="@drawable/bg_avatar_circle" />
 
-            <TextView
-                android:id="@+id/tvProfileEmail"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:text="Email pengguna"
-                android:textColor="@color/charcoal"
-                android:textSize="13sp"
-                android:fontFamily="@font/poppinsregular" />
+                <TextView
+                    android:id="@+id/tvProfileName"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:text="Nama Pengguna"
+                    android:textColor="@color/charcoal"
+                    android:textSize="20sp"
+                    android:fontFamily="@font/poppinsbold" />
 
-        </LinearLayout>
+                <TextView
+                    android:id="@+id/tvProfileEmail"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="Email pengguna"
+                    android:textColor="#4A4139"
+                    android:textSize="13sp"
+                    android:fontFamily="@font/poppinsregular" />
+
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="28dp"
-            android:layout_marginBottom="12dp"
+            android:layout_marginTop="24dp"
+            android:layout_marginBottom="10dp"
             android:text="Pengaturan Akun"
             android:textColor="@color/charcoal"
-            android:textSize="18sp"
+            android:textSize="17sp"
             android:fontFamily="@font/poppinsbold" />
 
-        <TextView
+        <!-- Item 1: Informasi Profil -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardProfileInfo"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:padding="16dp"
-            android:background="@color/beige"
-            android:text="👤    Informasi Profil"
-            android:textColor="@color/charcoal"
-            android:textSize="14sp"
-            android:fontFamily="@font/poppinsregular" />
+            android:layout_marginBottom="10dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="?attr/selectableItemBackground"
+            app:cardCornerRadius="14dp"
+            app:cardElevation="1dp"
+            app:cardBackgroundColor="@color/beige">
 
-        <TextView
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:padding="14dp">
+
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:src="@drawable/ic_more"
+                    app:tint="@color/terracotta"
+                    android:contentDescription="Informasi Profil" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="14dp"
+                    android:text="Informasi Profil"
+                    android:textColor="@color/charcoal"
+                    android:textSize="14sp"
+                    android:fontFamily="@font/poppinssemibold" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Item 2: Riwayat Pesanan -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardOrderHistory"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:padding="16dp"
-            android:background="@color/beige"
-            android:text="🛍️    Riwayat Pesanan"
-            android:textColor="@color/charcoal"
-            android:textSize="14sp"
-            android:fontFamily="@font/poppinsregular" />
+            android:layout_marginBottom="10dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="?attr/selectableItemBackground"
+            app:cardCornerRadius="14dp"
+            app:cardElevation="1dp"
+            app:cardBackgroundColor="@color/beige">
 
-        <TextView
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:padding="14dp">
+
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:src="@drawable/ic_history"
+                    app:tint="@color/terracotta"
+                    android:contentDescription="Riwayat Pesanan" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="14dp"
+                    android:text="Riwayat Pesanan"
+                    android:textColor="@color/charcoal"
+                    android:textSize="14sp"
+                    android:fontFamily="@font/poppinssemibold" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Item 3: Portal Kerajinan Indonesia (WebView) -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardCraftPortal"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:padding="16dp"
-            android:background="@color/beige"
-            android:text="⚙️    Bantuan dan Pengaturan"
-            android:textColor="@color/charcoal"
-            android:textSize="14sp"
-            android:fontFamily="@font/poppinsregular" />
+            android:layout_marginBottom="10dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="?attr/selectableItemBackground"
+            app:cardCornerRadius="14dp"
+            app:cardElevation="1dp"
+            app:cardBackgroundColor="@color/beige">
 
-        <Button
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:padding="14dp">
+
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:src="@drawable/ic_globe"
+                    app:tint="@color/terracotta"
+                    android:contentDescription="Portal Kerajinan" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="14dp"
+                    android:text="Portal Kerajinan Indonesia"
+                    android:textColor="@color/charcoal"
+                    android:textSize="14sp"
+                    android:fontFamily="@font/poppinssemibold" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Item 4: Bantuan dan Pengaturan -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardHelpSettings"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="10dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="?attr/selectableItemBackground"
+            app:cardCornerRadius="14dp"
+            app:cardElevation="1dp"
+            app:cardBackgroundColor="@color/beige">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:padding="14dp">
+
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:src="@drawable/ic_settings"
+                    app:tint="@color/terracotta"
+                    android:contentDescription="Bantuan dan Pengaturan" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="14dp"
+                    android:text="Bantuan dan Pengaturan"
+                    android:textColor="@color/charcoal"
+                    android:textSize="14sp"
+                    android:fontFamily="@font/poppinssemibold" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/btnLogout"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="32dp"
+            android:layout_height="52dp"
+            android:layout_marginTop="20dp"
             android:text="Keluar"
+            android:textAllCaps="false"
             android:textColor="@android:color/white"
-            android:backgroundTint="@color/terracotta"
-            android:fontFamily="@font/poppinsbold" />
+            android:fontFamily="@font/poppinsbold"
+            app:backgroundTint="@color/terracotta"
+            app:cornerRadius="14dp" />
 
     </LinearLayout>
 </ScrollView>

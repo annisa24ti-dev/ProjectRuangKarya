@@ -4,23 +4,38 @@
     android:layout_height="match_parent"
     android:gravity="center"
     android:orientation="vertical"
-    android:padding="24dp"
+    android:padding="28dp"
     android:background="@color/cream">
 
     <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Langkah 3: Kelola Obrolan"
-        android:textSize="20sp"
-        android:textStyle="bold"
-        android:textColor="@color/terracotta" />
+        android:layout_width="72dp"
+        android:layout_height="72dp"
+        android:background="@drawable/bg_avatar_circle"
+        android:backgroundTint="@color/terracotta"
+        android:fontFamily="@font/poppinsbold"
+        android:gravity="center"
+        android:text="3"
+        android:textColor="@color/cream"
+        android:textSize="28sp" />
 
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Gunakan fitur pencarian dan menu lainnya untuk mengelola aktivitas berkarya kamu."
+        android:layout_marginTop="20dp"
+        android:fontFamily="@font/poppinsbold"
+        android:text="Ulasan &amp; Kelola Karya"
         android:textAlignment="center"
+        android:textSize="21sp"
+        android:textColor="@color/terracotta" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:fontFamily="@font/poppinsregular"
+        android:text="Lihat ulasan pembeli di halaman Detail, dan beri rating Anda setelah menyelesaikan checkout. Gunakan tab Karya Saya untuk menambah, mengubah, atau menghapus produk karya lokal."
+        android:textAlignment="center"
+        android:lineSpacingExtra="4dp"
         android:textSize="14sp"
-        android:textColor="@color/charcoal"
-        android:layout_marginTop="12dp" />
+        android:textColor="@color/charcoal" />
 </LinearLayout>

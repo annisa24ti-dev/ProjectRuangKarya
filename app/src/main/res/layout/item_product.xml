@@ -20,15 +20,15 @@
         android:gravity="center_vertical"
         android:padding="14dp">
 
-        <!-- Gambar atau Emoji Produk -->
-        <TextView
-            android:id="@+id/tvProductEmoji"
+        <!-- Foto Produk -->
+        <ImageView
+            android:id="@+id/ivProductImage"
             android:layout_width="75dp"
             android:layout_height="75dp"
-            android:gravity="center"
-            android:text="🏺"
-            android:textSize="35sp"
-            android:background="@color/sage" />
+            android:background="@color/sage"
+            android:scaleType="centerCrop"
+            android:contentDescription="Foto produk"
+            android:src="@drawable/ic_launcher_background" />
 
         <!-- Informasi Produk -->
         <LinearLayout

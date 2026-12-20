@@ -17,6 +17,11 @@
         android:title="Karya" />
 
     <item
+        android:id="@+id/cart"
+        android:icon="@drawable/ic_cart"
+        android:title="Keranjang" />
+
+    <item
         android:id="@+id/more"
         android:icon="@drawable/ic_more"
         android:title="Profil" />

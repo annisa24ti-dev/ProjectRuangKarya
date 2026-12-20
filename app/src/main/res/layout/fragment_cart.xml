@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:background="@color/cream">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Keranjang Saya"
+        android:textSize="20sp"
+        android:fontFamily="@font/poppinsbold"
+        android:textColor="@color/charcoal"
+        android:layout_marginBottom="8dp" />
+
+    <TextView
+        android:id="@+id/tvCartEmpty"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Keranjang masih kosong."
+        android:fontFamily="@font/poppinsregular"
+        android:textColor="@color/text_secondary"
+        android:gravity="center"
+        android:padding="24dp"
+        android:visibility="gone" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerCart"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <TextView
+        android:id="@+id/tvCartTotal"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Rp0"
+        android:textSize="20sp"
+        android:fontFamily="@font/poppinsbold"
+        android:textColor="@color/terracotta"
+        android:paddingTop="12dp"
+        android:paddingBottom="10dp" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnGoCheckout"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:text="Lanjut Checkout"
+        android:textAllCaps="false"
+        android:textSize="15sp"
+        android:textColor="@color/cream"
+        android:fontFamily="@font/poppinsbold"
+        app:backgroundTint="@color/terracotta"
+        app:cornerRadius="14dp" />
+</LinearLayout>

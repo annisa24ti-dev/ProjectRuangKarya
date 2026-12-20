@@ -8,8 +8,8 @@ import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.example.ruangkarya.data.AppDatabase
-import com.example.ruangkarya.data.entity.KaryaEntity
+import com.example.ruangkarya.data.api.RetrofitClient
+import com.example.ruangkarya.data.model.Karya
 import com.example.ruangkarya.databinding.FragmentKaryaBinding
 import kotlinx.coroutines.launch
 
@@ -18,17 +18,15 @@ class KaryaFragment : Fragment() {
     private var _binding: FragmentKaryaBinding? = null
     private val binding get() = _binding!!
 
-    private lateinit var db: AppDatabase
-    private lateinit var adapter: KaryaAdapter
+    private val supabaseKaryaList = mutableListOf<Karya>()
 
-    private val karyaList = mutableListOf<KaryaEntity>()
+    private lateinit var supabaseAdapter: KaryaSupabaseAdapter
 
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-
         _binding = FragmentKaryaBinding.inflate(
             inflater,
             container,
@@ -44,56 +42,113 @@ class KaryaFragment : Fragment() {
     ) {
         super.onViewCreated(view, savedInstanceState)
 
-        db = AppDatabase.getInstance(requireContext())
+        setupRecyclerView()
+        setupButtonTambah()
 
-        adapter = KaryaAdapter(karyaList) { karya ->
-            hapusKarya(karya)
+        muatKaryaDariSupabase()
+    }
+
+    private fun setupRecyclerView() {
+        supabaseAdapter = KaryaSupabaseAdapter(
+            karyaList = supabaseKaryaList,
+
+            onDelete = { karya ->
+                hapusKaryaDariSupabase(karya)
+            },
+
+            onEdit = { karya ->
+                bukaFormEdit(karya)
+            }
+        )
+
+        binding.rvKarya.apply {
+            layoutManager = LinearLayoutManager(requireContext())
+            adapter = supabaseAdapter
+        }
+    }
+
+    private fun setupButtonTambah() {
+        binding.fabTambahKarya.setOnClickListener {
+            val intent = Intent(
+                requireContext(),
+                KaryaFormActivity::class.java
+            )
+
+            startActivity(intent)
+        }
+    }
+
+    // GET: Mengambil data karya dari Supabase
+    private fun muatKaryaDariSupabase() {
+        viewLifecycleOwner.lifecycleScope.launch {
+
+            binding.tvKaryaInfo.text = "Memuat data karya..."
+
+            try {
+                val data = RetrofitClient.karyaService.getKarya(
+                    apiKey = RetrofitClient.API_KEY,
+                    authorization = "Bearer ${RetrofitClient.API_KEY}"
+                )
+
+                supabaseAdapter.updateData(data)
+
+                binding.tvKaryaInfo.text =
+                    "Total karya dari Supabase: ${data.size}"
+
+            } catch (e: Exception) {
+                binding.tvKaryaInfo.text =
+                    "Gagal mengambil data: ${e.localizedMessage}"
+            }
+        }
+    }
+
+    // EDIT: Membuka form edit
+    private fun bukaFormEdit(karya: Karya) {
+        val intent = Intent(
+            requireContext(),
+            KaryaFormActivity::class.java
+        ).apply {
+            putExtra("karya_id", karya.id)
+            putExtra("nama_karya", karya.namaKarya)
+            putExtra("kategori", karya.kategori)
+            putExtra("harga", karya.harga)
+            putExtra("deskripsi", karya.deskripsi)
+            putExtra("pengrajin_id", karya.pengrajinId)
         }
 
-        binding.rvKarya.layoutManager =
-            LinearLayoutManager(requireContext())
+        startActivity(intent)
+    }
 
-        binding.rvKarya.adapter = adapter
+    // DELETE: Menghapus karya dari Supabase
+    private fun hapusKaryaDariSupabase(karya: Karya) {
+        viewLifecycleOwner.lifecycleScope.launch {
 
-        binding.fabTambahKarya.setOnClickListener {
-            startActivity(
-                Intent(
-                    requireContext(),
-                    KaryaFormActivity::class.java
-                )
+            binding.tvKaryaInfo.text = "Menghapus karya..."
+
+            try {
+                RetrofitClient.karyaService.deleteKarya(
+                apiKey = RetrofitClient.API_KEY,
+                authorization = "Bearer ${RetrofitClient.API_KEY}",
+                idFilter = "eq.${karya.id}"
             )
+
+                binding.tvKaryaInfo.text =
+                    "Karya berhasil dihapus."
+
+                muatKaryaDariSupabase()
+
+            } catch (e: Exception) {
+                binding.tvKaryaInfo.text =
+                    "Gagal menghapus karya: ${e.localizedMessage}"
+            }
         }
     }
 
     override fun onResume() {
         super.onResume()
 
-        if (_binding != null) {
-            muatKarya()
-        }
-    }
-
-    private fun muatKarya() {
-        viewLifecycleOwner.lifecycleScope.launch {
-
-            val data = db.karyaDao().getAll()
-
-            karyaList.clear()
-            karyaList.addAll(data)
-
-            adapter.notifyDataSetChanged()
-
-            binding.tvKaryaInfo.text =
-                "Total karya tersimpan: ${data.size}"
-        }
-    }
-
-    private fun hapusKarya(karya: KaryaEntity) {
-        viewLifecycleOwner.lifecycleScope.launch {
-
-            db.karyaDao().delete(karya)
-
-            muatKarya()
+        if (_binding != null && ::supabaseAdapter.isInitialized) {
+            muatKaryaDariSupabase()
         }
     }
 

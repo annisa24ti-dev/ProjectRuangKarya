@@ -1,4 +1,4 @@
-package com.example.ruangkarya.pertemuan_5
+package com.example.ruangkarya.home.webview
 
 import android.os.Bundle
 import android.view.MenuItem
@@ -20,11 +20,11 @@ class WebViewActivity : AppCompatActivity() {
         setSupportActionBar(binding.toolbar)
 
         supportActionBar?.apply {
-            title = "Web RuangKarya"
+            setDisplayShowTitleEnabled(false)
             setDisplayHomeAsUpEnabled(true)
             setDisplayShowHomeEnabled(true)
-            setHomeAsUpIndicator(R.drawable.ic_arrow_back)
         }
+        binding.tvToolbarTitle.text = "Web RuangKarya"
 
         binding.webView.webViewClient = WebViewClient()
         binding.webView.settings.javaScriptEnabled = true

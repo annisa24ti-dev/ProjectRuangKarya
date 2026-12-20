@@ -4,24 +4,45 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/cream">
+    android:fitsSystemWindows="true"
+    android:background="@color/terracotta">
 
     <com.google.android.material.appbar.AppBarLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+        android:layout_height="wrap_content"
+        android:background="@color/terracotta"
+        app:elevation="0dp">
 
         <androidx.appcompat.widget.Toolbar
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
             android:background="@color/terracotta"
-            app:title="Pertemuan 9"
-            app:titleTextColor="@color/cream" />
+            android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar">
+
+            <TextView
+                android:id="@+id/tvToolbarTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/poppinsbold"
+                android:text="Preferensi &amp; Akses"
+                android:textColor="@color/cream"
+                android:textSize="20sp" />
+        </androidx.appcompat.widget.Toolbar>
+
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="28dp"
+            android:background="@color/cream"
+            android:contentDescription="Gelombang header"
+            android:scaleType="fitXY"
+            android:src="@drawable/bg_wave_strip" />
     </com.google.android.material.appbar.AppBarLayout>
 
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
+        android:background="@color/cream"
         android:padding="16dp"
         app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
@@ -30,15 +51,24 @@
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
-            <!-- 1. FORM INPUT MATERIAL -->
+            <!-- 1. Data Profil & Kontak -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Form Input Material:"
-                android:textStyle="bold"
+                android:text="Data Kontak Pembeli"
+                android:fontFamily="@font/poppinsbold"
                 android:textSize="16sp"
                 android:textColor="@color/charcoal"
-                android:layout_marginBottom="8dp" />
+                android:layout_marginBottom="4dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Data ini otomatis dipakai saat menyapa di Beranda dan mengisi Checkout."
+                android:fontFamily="@font/poppinsregular"
+                android:textSize="12sp"
+                android:textColor="@color/text_secondary"
+                android:layout_marginBottom="10dp" />
 
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/textInputLayout"
@@ -46,47 +76,67 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:hint="Nama Pelanggan"
+                app:boxStrokeColor="@color/terracotta"
+                app:hintTextColor="@color/terracotta"
+                app:helperTextTextColor="@color/charcoal"
+                app:counterTextColor="@color/charcoal"
+                app:startIconTint="@color/terracotta"
                 app:counterEnabled="true"
                 app:counterMaxLength="20"
-                app:helperText="Masukkan nama lengkap"
-                app:startIconDrawable="@drawable/ic_edit">
+                app:helperText="Digunakan sebagai nama tampilan akun"
+                app:startIconDrawable="@drawable/ic_edit"
+                app:boxCornerRadiusTopStart="12dp"
+                app:boxCornerRadiusTopEnd="12dp"
+                app:boxCornerRadiusBottomStart="12dp"
+                app:boxCornerRadiusBottomEnd="12dp">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/etName"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:fontFamily="@font/poppinsregular"
+                    android:textColor="@color/charcoal"
+                    android:textColorHint="@color/text_hint"
                     android:inputType="textPersonName" />
             </com.google.android.material.textfield.TextInputLayout>
+
+            <EditText
+                android:id="@+id/etPhone"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginTop="10dp"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:background="@drawable/bg_rounded_container"
+                android:fontFamily="@font/poppinsregular"
+                android:hint="Nomor WhatsApp aktif"
+                android:textColor="@color/charcoal"
+                android:textColorHint="@color/text_hint"
+                android:inputType="phone" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnLogin"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:backgroundTint="@color/terracotta"
-                android:textColor="@color/cream"
-                android:text="Simpan Data"
-                app:icon="@drawable/ic_login" />
-
-            <!-- 2. EDITTEXT BERSUDUT MEMBULAT (Tahap 3 Modul) -->
-            <EditText
-                android:id="@+id/etPhone"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="52dp"
                 android:layout_marginTop="12dp"
-                android:background="@drawable/bg_rounded_container"
-                android:hint="Nomor Telepon"
-                android:inputType="phone" />
+                android:fontFamily="@font/poppinsbold"
+                android:text="Simpan Data Kontak"
+                android:textAllCaps="false"
+                android:textColor="@color/cream"
+                app:backgroundTint="@color/terracotta"
+                app:icon="@drawable/ic_login"
+                app:iconTint="@color/cream"
+                app:cornerRadius="12dp" />
 
-            <!-- 3. CHIP GROUP (Tahap 2 Modul) -->
+            <!-- 2. Minat Kategori Karya -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Pilih Kategori Produk (ChipGroup):"
-                android:textStyle="bold"
+                android:text="Kategori Karya Favorit"
+                android:fontFamily="@font/poppinsbold"
                 android:textSize="16sp"
                 android:textColor="@color/charcoal"
-                android:layout_marginTop="20dp"
+                android:layout_marginTop="22dp"
                 android:layout_marginBottom="8dp" />
 
             <com.google.android.material.chip.ChipGroup
@@ -101,32 +151,41 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:checked="true"
-                    android:text="Pakaian" />
+                    android:fontFamily="@font/poppinssemibold"
+                    android:text="Kriya"
+                    android:textColor="@color/cream"
+                    app:chipBackgroundColor="@color/terracotta" />
 
                 <com.google.android.material.chip.Chip
                     android:id="@+id/chipCelana"
                     style="@style/Widget.MaterialComponents.Chip.Choice"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Celana" />
+                    android:fontFamily="@font/poppinssemibold"
+                    android:text="Fashion"
+                    android:textColor="@color/charcoal"
+                    app:chipBackgroundColor="@color/beige" />
 
                 <com.google.android.material.chip.Chip
                     android:id="@+id/chipAksesoris"
                     style="@style/Widget.MaterialComponents.Chip.Choice"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Aksesoris" />
+                    android:fontFamily="@font/poppinssemibold"
+                    android:text="Kuliner"
+                    android:textColor="@color/charcoal"
+                    app:chipBackgroundColor="@color/beige" />
             </com.google.android.material.chip.ChipGroup>
 
-            <!-- 4. GRID LAYOUT (Tahap 4 Modul) -->
+            <!-- 3. Akses Cepat RuangKarya -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Menu Navigasi (GridLayout 3 Kolom):"
-                android:textStyle="bold"
+                android:text="Akses Cepat RuangKarya"
+                android:fontFamily="@font/poppinsbold"
                 android:textSize="16sp"
                 android:textColor="@color/charcoal"
-                android:layout_marginTop="20dp"
+                android:layout_marginTop="22dp"
                 android:layout_marginBottom="8dp" />
 
             <GridLayout
@@ -136,59 +195,107 @@
                 android:columnCount="3"
                 android:useDefaultMargins="true">
 
-                <Button
+                <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnMenu1"
                     android:layout_width="0dp"
-                    android:layout_height="wrap_content"
+                    android:layout_height="46dp"
                     android:layout_columnWeight="1"
                     android:layout_gravity="fill_horizontal"
-                    android:backgroundTint="@color/terracotta"
-                    android:text="Katalog" />
+                    android:paddingStart="4dp"
+                    android:paddingEnd="4dp"
+                    android:maxLines="1"
+                    android:textSize="12sp"
+                    android:fontFamily="@font/poppinssemibold"
+                    android:text="Katalog"
+                    android:textAllCaps="false"
+                    android:textColor="@color/cream"
+                    app:backgroundTint="@color/terracotta"
+                    app:cornerRadius="12dp" />
 
-                <Button
+                <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnMenu2"
                     android:layout_width="0dp"
-                    android:layout_height="wrap_content"
+                    android:layout_height="46dp"
                     android:layout_columnWeight="1"
                     android:layout_gravity="fill_horizontal"
-                    android:backgroundTint="@color/terracotta"
-                    android:text="Promo" />
+                    android:paddingStart="4dp"
+                    android:paddingEnd="4dp"
+                    android:maxLines="1"
+                    android:textSize="12sp"
+                    android:fontFamily="@font/poppinssemibold"
+                    android:text="Kategori"
+                    android:textAllCaps="false"
+                    android:textColor="@color/cream"
+                    app:backgroundTint="@color/terracotta"
+                    app:cornerRadius="12dp" />
 
-                <Button
+                <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnMenu3"
                     android:layout_width="0dp"
-                    android:layout_height="wrap_content"
+                    android:layout_height="46dp"
                     android:layout_columnWeight="1"
                     android:layout_gravity="fill_horizontal"
-                    android:backgroundTint="@color/terracotta"
-                    android:text="Pesanan" />
+                    android:paddingStart="4dp"
+                    android:paddingEnd="4dp"
+                    android:maxLines="1"
+                    android:textSize="12sp"
+                    android:fontFamily="@font/poppinssemibold"
+                    android:text="Pesanan"
+                    android:textAllCaps="false"
+                    android:textColor="@color/cream"
+                    app:backgroundTint="@color/terracotta"
+                    app:cornerRadius="12dp" />
 
-                <Button
+                <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnMenu4"
                     android:layout_width="0dp"
-                    android:layout_height="wrap_content"
+                    android:layout_height="46dp"
                     android:layout_columnWeight="1"
                     android:layout_gravity="fill_horizontal"
-                    android:backgroundTint="@color/terracotta"
-                    android:text="Favorit" />
+                    android:paddingStart="4dp"
+                    android:paddingEnd="4dp"
+                    android:maxLines="1"
+                    android:textSize="12sp"
+                    android:fontFamily="@font/poppinssemibold"
+                    android:text="Web Ekraf"
+                    android:textAllCaps="false"
+                    android:textColor="@color/cream"
+                    app:backgroundTint="@color/terracotta"
+                    app:cornerRadius="12dp" />
 
-                <Button
+                <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnMenu5"
                     android:layout_width="0dp"
-                    android:layout_height="wrap_content"
+                    android:layout_height="46dp"
                     android:layout_columnWeight="1"
                     android:layout_gravity="fill_horizontal"
-                    android:backgroundTint="@color/terracotta"
-                    android:text="Voucher" />
+                    android:paddingStart="4dp"
+                    android:paddingEnd="4dp"
+                    android:maxLines="1"
+                    android:textSize="12sp"
+                    android:fontFamily="@font/poppinssemibold"
+                    android:text="Tutorial"
+                    android:textAllCaps="false"
+                    android:textColor="@color/cream"
+                    app:backgroundTint="@color/terracotta"
+                    app:cornerRadius="12dp" />
 
-                <Button
+                <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnMenu6"
                     android:layout_width="0dp"
-                    android:layout_height="wrap_content"
+                    android:layout_height="46dp"
                     android:layout_columnWeight="1"
                     android:layout_gravity="fill_horizontal"
-                    android:backgroundTint="@color/terracotta"
-                    android:text="Bantuan" />
+                    android:paddingStart="4dp"
+                    android:paddingEnd="4dp"
+                    android:maxLines="1"
+                    android:textSize="12sp"
+                    android:fontFamily="@font/poppinssemibold"
+                    android:text="Bantuan"
+                    android:textAllCaps="false"
+                    android:textColor="@color/cream"
+                    app:backgroundTint="@color/terracotta"
+                    app:cornerRadius="12dp" />
             </GridLayout>
 
         </LinearLayout>
